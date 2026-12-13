@@ -17,5 +17,19 @@
   "send_email": [
     { "name": "SEND_EMAIL", "destination_address": "amir.mirsaeed@gmail.com" }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Preview builds for non-main branches (review before going live). They share the leads
+  // database so the form can be tested end to end; test leads can be deleted afterwards.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "amir-seo-leads",
+        "database_id": "c94ea73c-e1de-4446-b156-886b33f74b37"
+      }
+    ],
+    "send_email": [
+      { "name": "SEND_EMAIL", "destination_address": "amir.mirsaeed@gmail.com" }
+    ]
+  }
 }
