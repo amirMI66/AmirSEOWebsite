@@ -11,3 +11,16 @@ CREATE TABLE IF NOT EXISTS leads (
   country TEXT,
   user_agent TEXT
 );
+
+-- Added 2026-12-13: phone, CASL consent record and lead-source (UTM + gclid) fields.
+ALTER TABLE leads ADD COLUMN phone TEXT;
+ALTER TABLE leads ADD COLUMN consent INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE leads ADD COLUMN consent_at TEXT;
+ALTER TABLE leads ADD COLUMN utm_source TEXT;
+ALTER TABLE leads ADD COLUMN utm_medium TEXT;
+ALTER TABLE leads ADD COLUMN utm_campaign TEXT;
+ALTER TABLE leads ADD COLUMN utm_term TEXT;
+ALTER TABLE leads ADD COLUMN utm_content TEXT;
+ALTER TABLE leads ADD COLUMN gclid TEXT;
+ALTER TABLE leads ADD COLUMN landing_page TEXT;
+ALTER TABLE leads ADD COLUMN form_page TEXT;

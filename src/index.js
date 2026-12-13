@@ -3,7 +3,10 @@ import { sendLeadAlert } from "./notify.js";
 // Amir SEO website: serves the static site from /public and handles the contact form.
 // POST /api/contact  ->  validates the lead and stores it in the D1 database (binding: DB).
 
-const MAX = { name: 120, email: 200, company: 160, website: 200, service: 80, message: 4000 };
+const MAX = { name: 120, email: 200, company: 160, website: 200, service: 80, message: 4000, phone: 25 };
+// Lead-source fields filled by the page from the ad/campaign URL (UTMs + Google click ID).
+const SOURCE_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "landing_page"];
+const PHONE_RE = /^[+()\d\s.\-]{7,25}$/;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function json(body, status = 200) {
@@ -35,26 +38,52 @@ async function handleContact(request, env, ctx) {
     website: clean(data.website, MAX.website),
     service: clean(data.service, MAX.service),
     message: clean(data.message, MAX.message),
+    phone: clean(data.phone, MAX.phone),
+    consent: data.consent === "yes" ? 1 : 0,
+    page: clean(data.page, 200),
   };
+  for (const k of SOURCE_FIELDS) lead[k] = clean(data[k], 300);
 
   if (!lead.name || !lead.message) return json({ error: "Please add your name and your goals." }, 400);
   if (!EMAIL_RE.test(lead.email)) return json({ error: "Please enter a valid email address." }, 400);
+  if (lead.phone && !PHONE_RE.test(lead.phone)) return json({ error: "Please check your phone number, or leave it blank." }, 400);
 
-  await env.DB.prepare(
-    `INSERT INTO leads (name, email, company, website, service, message, country, user_agent)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-  )
-    .bind(
-      lead.name,
-      lead.email,
-      lead.company || null,
-      lead.website || null,
-      lead.service || null,
-      lead.message,
-      request.cf?.country ?? null,
-      clean(request.headers.get("User-Agent"), 300) || null
+  const base = [
+    lead.name,
+    lead.email,
+    lead.company || null,
+    lead.website || null,
+    lead.service || null,
+    lead.message,
+    request.cf?.country ?? null,
+    clean(request.headers.get("User-Agent"), 300) || null,
+  ];
+  try {
+    await env.DB.prepare(
+      `INSERT INTO leads (name, email, company, website, service, message, country, user_agent,
+         phone, consent, consent_at, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, landing_page, form_page)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
-    .run();
+      .bind(
+        ...base,
+        lead.phone || null,
+        lead.consent,
+        lead.consent ? new Date().toISOString() : null,
+        ...SOURCE_FIELDS.map((k) => lead[k] || null),
+        lead.page || null
+      )
+      .run();
+  } catch (err) {
+    // Database not migrated yet (new columns missing): save the core lead so no inquiry is lost.
+    // The email alert below still carries the phone, consent and lead-source details.
+    console.error("full insert failed, saving core fields", err);
+    await env.DB.prepare(
+      `INSERT INTO leads (name, email, company, website, service, message, country, user_agent)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(...base)
+      .run();
+  }
 
   // Email alert to Amir; the lead is already saved, so a failed email never breaks the form.
   ctx.waitUntil(

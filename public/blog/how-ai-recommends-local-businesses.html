@@ -347,9 +347,46 @@ details.more summary{cursor:pointer;font-weight:700}
 .card .tag{align-self:flex-start;font:700 .74rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent);padding:6px 10px;border-radius:999px}
 .card h2{font-size:clamp(1.3rem,2.4vw,1.6rem)}
 .card p{color:var(--muted)}
+
+/* --- conversion: booking, trust, sticky bar --- */
+.top .btn.small.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+@media (max-width:860px){.top .btn.small.ghost{display:none}}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.93rem}
+.trust li{display:inline-flex;align-items:center;gap:7px}
+.trust li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.cta-strip{padding-block:clamp(28px,4vw,44px)}
+.cta-card{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;background:#ffffff;border:1px solid var(--line);border-left:5px solid var(--sec,var(--blue));border-radius:18px;padding:clamp(20px,3vw,28px) clamp(20px,3.5vw,36px)}
+.cta-card h2{font-size:clamp(1.25rem,2.2vw,1.55rem);margin-bottom:6px}
+.cta-card p{color:var(--muted);max-width:46ch}
+.cta-card .btn{flex:none}
+#contact .contact{display:flex;flex-direction:column;gap:clamp(22px,3vw,32px)}
+.contact-head{display:flex;flex-direction:column;gap:12px;max-width:60ch}
+.contact-head .perks{grid-auto-flow:column;grid-auto-columns:max-content;gap:8px 22px}
+@media (max-width:760px){.contact-head .perks{grid-auto-flow:row}}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.5vw,28px);align-items:start}
+@media (max-width:900px){.book-grid{grid-template-columns:1fr}}
+.book-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.book-col>h3{font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.contact .book-col>h3{color:var(--bg)}
+.book-col>h3 .tag{font:700 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--yellow);color:var(--ink)}
+.cal-embed{background:#ffffff;border-radius:18px;overflow:hidden;min-height:700px;position:relative}
+.cal-embed .calendly-inline-widget,.cal-embed iframe{min-width:280px;height:700px!important;width:100%}
+.cal-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--muted);font-size:.95rem}
+.cal-wait a{color:var(--ink);font-weight:600}
+.lead-form .hint{font-weight:400;color:var(--muted);font-size:.82rem}
+.lead-form .opt{font-weight:400;color:var(--muted)}
+.lead-form .check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:.9rem;line-height:1.45;cursor:pointer}
+.lead-form .check input{width:18px;height:18px;flex:none;margin:2px 0 0;padding:0;accent-color:var(--ink)}
+.contact .alt-contact{margin:0!important}
+.sticky-cta{display:none}
+@media (max-width:760px){
+  .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;justify-content:center;align-items:center;gap:10px;background:var(--ink);color:#ffffff;font-weight:700;text-decoration:none;padding:15px 20px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);transition:transform .25s ease,opacity .25s ease}
+  .sticky-cta.is-hidden{transform:translateY(140%);opacity:0;pointer-events:none}
+  body.has-sticky{padding-bottom:84px}
+}
 </style>
 </head>
-<body>
+<body class="has-sticky">
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Amir home"><svg class="mark" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#111114"/><path d="M13.5 36.5 24 11.5l10.5 25" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 30.5l5.2-4.4 4 3 8.3-8.6" fill="none" stroke="#ffd23f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 20.3h4.9v4.9" fill="none" stroke="#ffd23f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Amir</span></a>
@@ -363,7 +400,8 @@ details.more summary{cursor:pointer;font-weight:700}
         <a href="/blog/">Blog</a>
         <a href="/contact">Contact</a>
       </div>
-      <a class="btn small" href="/contact">Get a free audit</a>
+      <a class="btn small ghost" href="/contact#audit">Get a free audit</a>
+      <a class="btn small" href="https://calendly.com/amir-mirsaeed/free-consultation" target="_blank" rel="noopener">Book a call</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
     </nav>
     <script>(function(){var h=document.currentScript.closest('header'),b=h.querySelector('#menu-btn');function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}b.addEventListener('click',function(){set(!h.classList.contains('open'))});h.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
@@ -540,5 +578,7 @@ details.more summary{cursor:pointer;font-weight:700}
     <span>SEO &amp; AI Search Consultant · Toronto, Ontario</span>
   </div>
 </footer>
+<a class="sticky-cta" href="https://calendly.com/amir-mirsaeed/free-consultation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Book a free call</a>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
