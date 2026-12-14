@@ -44,7 +44,7 @@ async function handleContact(request, env, ctx) {
   };
   for (const k of SOURCE_FIELDS) lead[k] = clean(data[k], 300);
 
-  if (!lead.name || !lead.message) return json({ error: "Please add your name and your goals." }, 400);
+  if (!lead.name) return json({ error: "Please add your name." }, 400);
   if (!EMAIL_RE.test(lead.email)) return json({ error: "Please enter a valid email address." }, 400);
   if (lead.phone && !PHONE_RE.test(lead.phone)) return json({ error: "Please check your phone number, or leave it blank." }, 400);
 

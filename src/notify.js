@@ -44,7 +44,7 @@ export async function sendLeadAlert(env, lead, country) {
     `  Form page:       ${lead.page || "-"}`,
     "",
     "Message:",
-    lead.message,
+    lead.message || "(No message added)",
     "",
     "Reply to this email to answer them directly.",
   ].join("\n");

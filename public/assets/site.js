@@ -138,7 +138,7 @@
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var bad = null;
-      ["name", "email", "message"].forEach(function (n) {
+      ["name", "email"].forEach(function (n) {
         var el = f.elements[n], v = el.value.trim(), ok = v.length > 0;
         if (n === "email") ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
         el.setAttribute("aria-invalid", ok ? "false" : "true");
@@ -150,7 +150,7 @@
         if (!bad) bad = ph;
       } else if (ph) ph.setAttribute("aria-invalid", "false");
       if (bad) {
-        say(bad === ph ? "Please check your phone number, or leave it blank." : "Please add your name, a valid email and your goals.", "err");
+        say(bad === ph ? "Please check your phone number, or leave it blank." : "Please add your name and a valid email.", "err");
         bad.focus();
         return;
       }

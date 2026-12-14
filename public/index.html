@@ -610,11 +610,11 @@ nav a.btn.ghost:hover{color:var(--ink);border-color:var(--ink)}
             <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
           </div>
           <div class="row">
-            <label for="f-company">Company<input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"></label>
-            <label for="f-website">Website<input id="f-website" name="website" type="text" inputmode="url" placeholder="yourcompany.com" maxlength="200"></label>
+            <label for="f-company"><span>Company <span class="opt">(optional)</span></span><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160"></label>
+            <label for="f-website"><span>Website <span class="opt">(optional)</span></span><input id="f-website" name="website" type="text" inputmode="url" placeholder="yourcompany.com" maxlength="200"></label>
           </div>
           <label for="f-phone"><span>Phone <span class="opt">(optional)</span></span><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25"><span class="hint">For a quick text when your audit is ready</span></label>
-          <label for="f-service">What do you need help with?
+          <label for="f-service"><span>What do you need help with? <span class="opt">(optional)</span></span>
             <select id="f-service" name="service">
               <option value="">Choose one</option>
               <option>Technical SEO</option>
@@ -624,7 +624,7 @@ nav a.btn.ghost:hover{color:var(--ink);border-color:var(--ink)}
               <option>Not sure yet</option>
             </select>
           </label>
-          <label for="f-message">Your goals<textarea id="f-message" name="message" rows="4" required maxlength="4000" placeholder="Which searches do you want to show up for? Any recent traffic drops?"></textarea></label>
+          <label for="f-message"><span>Your goals <span class="opt">(optional)</span></span><textarea id="f-message" name="message" rows="4" maxlength="4000" placeholder="Which searches do you want to show up for? Any recent traffic drops?"></textarea></label>
           <label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes"><span>Send me occasional SEO tips. Unsubscribe anytime.</span></label>
           <input type="hidden" name="utm_source" data-attr>
           <input type="hidden" name="utm_medium" data-attr>
