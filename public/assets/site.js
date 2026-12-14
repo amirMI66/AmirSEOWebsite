@@ -13,7 +13,9 @@
   function track(obj) { window.dataLayer.push(obj); }
 
   /* ---------- Google Tag Manager ---------- */
-  if (GTM_ID) {
+  // GTM itself is installed with Google's standard snippet in each page's <head>.
+  // This loader only runs on a page that lacks that snippet.
+  if (GTM_ID && !window.google_tag_manager && !document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
     track({ "gtm.start": Date.now(), event: "gtm.js" });
     var g = document.createElement("script");
     g.async = true;
@@ -191,8 +193,11 @@
     track(ev);
   }
   if (path === "/call-booked") {
-    track({ event: "call_booked_page" });
-    try { sessionStorage.removeItem("amir_booked"); } catch (e) {}
+    // Bookings made on this site were already counted by the Calendly event before the redirect.
+    // Only count here when the visitor arrived straight from calendly.com (Calendly's own redirect).
+    var bookedHere = false;
+    try { bookedHere = sessionStorage.getItem("amir_booked") === "1"; sessionStorage.removeItem("amir_booked"); } catch (e) {}
+    if (!bookedHere) track({ event: "call_booked_page" });
   }
 
   /* ---------- Mobile sticky "Book a free call" bar: hidden while a booking area is on screen ---------- */

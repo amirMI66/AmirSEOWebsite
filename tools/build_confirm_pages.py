@@ -54,6 +54,15 @@ PAGE_CSS = """
 .next.three ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.next.three ol{grid-template-columns:1fr}}
 .ty-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.legal{padding-block:clamp(40px,6vw,72px) clamp(56px,8vw,96px)}
+.legal .wrap{max-width:52rem}
+.legal h1{font-size:clamp(2rem,4vw,2.6rem);margin:8px 0 6px}
+.legal .updated{color:var(--muted);font-size:.95rem;margin-bottom:28px}
+.legal h2{font-size:1.3rem;margin:34px 0 10px}
+.legal p,.legal li{font-size:1.02rem;line-height:1.7;color:var(--ink)}
+.legal p+p,.legal ul+p{margin-top:14px}
+.legal ul{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
+.legal a{color:var(--ink);text-decoration:underline}
 """
 
 MARK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13.5 36.5 24 11.5l10.5 25" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 30.5l5.2-4.4 4 3 8.3-8.6" fill="none" stroke="#ffd23f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 20.3h4.9v4.9" fill="none" stroke="#ffd23f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -72,14 +81,21 @@ def me_card(line):
       </aside>"""
 
 
-def page(path, title, main):
+def page(path, title, main, index=False, desc=""):
+    robots = (f'<meta name="description" content="{desc}">\n<link rel="canonical" href="https://amirmirsaeid.ca/{path[:-5]}">\n' if index else '<meta name="robots" content="noindex, follow">\n')
     head = f"""<!doctype html>
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','GTM-MXB9G7K');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, follow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{robots}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>{title} | Amir</title>
 {FONTS}"""
     css = style.replace("</style>\n", PAGE_CSS + "</style>\n") if style.endswith("</style>\n") else style + PAGE_CSS
@@ -157,6 +173,58 @@ call_booked = f"""<main id="top">
   </section>
 </main>"""
 
+privacy = """<main id="top">
+  <section class="legal">
+    <div class="wrap">
+      <span class="eyebrow" style="--sec:var(--blue)">Privacy</span>
+      <h1>Privacy policy</h1>
+      <p class="updated">Last updated: December 13, 2026</p>
+
+      <p>This policy explains what personal information amirmirsaeid.ca collects, why, and how you can control it. The site is run by Amir, an independent SEO and AI search consultant based in Toronto, Ontario. Questions go to <a href="mailto:contact@amirmirsaeid.ca">contact@amirmirsaeid.ca</a>.</p>
+
+      <h2>What I collect</h2>
+      <ul>
+        <li><strong>What you send in the audit form:</strong> your name and email, and anything else you choose to add (company, website, phone, the service you need and your goals).</li>
+        <li><strong>Call bookings:</strong> when you book a call, Calendly collects your name, email and the answers you give on the booking form.</li>
+        <li><strong>How you found the site:</strong> campaign tags in the link you clicked (such as utm_source) and Google's ad click ID, saved with your inquiry so I know which ads and channels bring inquiries.</li>
+        <li><strong>Site usage:</strong> pages visited, device and browser type, approximate location and similar information, collected through Google Analytics and Google Ads using cookies.</li>
+      </ul>
+
+      <h2>How I use it</h2>
+      <ul>
+        <li>To review your site, reply to your inquiry and provide the services you ask for.</li>
+        <li>To measure which pages, ads and campaigns lead to inquiries and booked calls, and improve them.</li>
+        <li>To send occasional SEO tips, but only if you tick the box on the form. You can unsubscribe at any time from any email or by writing to me.</li>
+      </ul>
+      <p>I don't sell your personal information or share it with anyone for their own marketing.</p>
+
+      <h2>Advertising measurement</h2>
+      <p>This site uses Google Analytics and Google Ads conversion tracking through Google Tag Manager. When you send the form or book a call, Google may be told that a conversion happened. The site may also share a one-way encrypted (hashed) version of your email address with Google so it can match the conversion to an ad click. Google can't turn the hash back into your email. Google's use of this data is described in its <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">partner sites policy</a>.</p>
+
+      <h2>Cookies</h2>
+      <p>Google Analytics, Google Ads and Calendly set cookies to measure visits, link ad clicks to inquiries and run the booking calendar. You can block or delete cookies in your browser settings, and opt out of Google Analytics with <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google's opt-out add-on</a> or of personalized ads in your <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google ad settings</a>. The site also stores the campaign tags of your first visit in your browser for up to 90 days.</p>
+
+      <h2>Who processes your information</h2>
+      <ul>
+        <li><strong>Cloudflare</strong> hosts the site and stores form submissions.</li>
+        <li><strong>Google</strong> (Gmail, Analytics, Ads, Tag Manager) delivers inquiry emails and measures site traffic and ads.</li>
+        <li><strong>Calendly</strong> runs call booking.</li>
+      </ul>
+      <p>These providers may store information on servers outside Canada, including in the United States, where it may be accessible to authorities under local law.</p>
+
+      <h2>How long I keep it</h2>
+      <p>Inquiries and related details are kept as long as needed to respond, provide services and keep business records, and are then deleted. Analytics data is kept according to the retention settings in Google Analytics.</p>
+
+      <h2>Your choices and rights</h2>
+      <p>You can ask to see, correct or delete the personal information I hold about you, or withdraw your consent to emails, by writing to <a href="mailto:contact@amirmirsaeid.ca">contact@amirmirsaeid.ca</a>. I'll respond within 30 days. If you're not satisfied, you can contact the Office of the Privacy Commissioner of Canada.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date.</p>
+    </div>
+  </section>
+</main>"""
+
 page("thank-you.html", "Thank you", thank_you)
+page("privacy.html", "Privacy policy", privacy, index=True, desc="How amirmirsaeid.ca collects, uses and protects your personal information, including forms, call bookings, Google Analytics and Google Ads.")
 page("call-booked.html", "Call booked", call_booked)
 print("built")
