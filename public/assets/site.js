@@ -3,7 +3,7 @@
   "use strict";
 
   // Paste the Google Tag Manager container ID here (e.g. "GTM-ABC1234") to switch tracking on.
-  var GTM_ID = "GTM-MXB9G7K";
+  var GTM_ID = "";
   var CAL_URL = "https://calendly.com/amir-mirsaeed/free-consultation";
   var ATTR_KEY = "amir_attr";
   var ATTR_DAYS = 90;
