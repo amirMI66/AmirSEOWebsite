@@ -26,10 +26,6 @@ LOGO = ('<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rec
 FOOTER = f"""<footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="foot-logo" href="/" aria-label="{NAME} home">{LOGO}<span>{NAME}</span></a>
-        <a class="foot-social" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="{NAME} on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-      </div>
       <nav class="foot-col" aria-label="Services">
         <h2>Services</h2>
         <a href="/ai-search-consultant/">AI Search &amp; GEO Consulting</a>
@@ -50,7 +46,8 @@ FOOTER = f"""<footer class="site-foot">
           <strong>{NAME}</strong><br>
           <a href="{MAPS}" target="_blank" rel="noopener">{STREET}<br>{CITY}, {REGION} {POSTAL}</a><br>
           <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><br>
-          <a href="mailto:{EMAIL}">{EMAIL}</a>
+          <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+          <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
         </address>
         <p class="foot-area">Serving Toronto and the GTA, and businesses across Canada remotely.</p>
       </div>
@@ -66,8 +63,9 @@ CSS = """
 /* --- site footer --- */
 footer.site-foot{background:#0f1012;color:#c9cac4;padding-block:clamp(44px,6vw,64px) 28px;font-size:.95rem;margin-top:0}
 footer.site-foot .wrap{display:block}
-.foot-grid{display:grid;grid-template-columns:.9fr 1.15fr 1fr 1.3fr;gap:32px 28px}
-@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:32px 28px}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.foot-nap{grid-column:1/-1}}
 @media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
 .foot-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .foot-logo{display:inline-flex;align-items:center;gap:10px;color:#ffffff;text-decoration:none;font:800 1.15rem/1 var(--display)}
