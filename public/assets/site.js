@@ -200,6 +200,25 @@
     if (!bookedHere) track({ event: "call_booked_page" });
   }
 
+  /* ---------- Header dropdowns (Services) ---------- */
+  function closeDd(dd) { dd.classList.remove("open"); var b = dd.querySelector(".dd-btn"); if (b) b.setAttribute("aria-expanded", "false"); }
+  document.querySelectorAll(".dd").forEach(function (dd) {
+    var b = dd.querySelector(".dd-btn");
+    if (!b) return;
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !dd.classList.contains("open");
+      dd.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".dd.open").forEach(function (dd) { if (!dd.contains(e.target)) closeDd(dd); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") document.querySelectorAll(".dd.open").forEach(closeDd);
+  });
+
   /* ---------- Mobile sticky "Book a free call" bar: hidden while a booking area is on screen ---------- */
   var bar = document.querySelector(".sticky-cta");
   if (bar && "IntersectionObserver" in window) {
